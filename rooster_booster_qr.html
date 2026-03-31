@@ -1,0 +1,174 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Lato:wght@400;700&display=swap');
+.qr-wrap {
+  display: flex; flex-direction: column; align-items: center;
+  padding: 2rem 1rem 1.5rem;
+  font-family: 'Lato', sans-serif;
+}
+.qr-card {
+  background: #F5EFE4;
+  border: 2px solid #A0722A;
+  border-radius: 20px;
+  padding: 1.75rem 2rem 1.5rem;
+  text-align: center;
+  max-width: 320px;
+  width: 100%;
+}
+.qr-rooster { font-size: 40px; margin-bottom: 6px; }
+.qr-brand {
+  font-family: 'Playfair Display', serif;
+  font-size: 22px; font-weight: 900;
+  color: #5C3317; line-height: 1.1; margin-bottom: 4px;
+}
+.qr-tagline {
+  font-family: 'Playfair Display', serif;
+  font-style: italic; font-size: 13px; color: #A0722A;
+  margin-bottom: 16px;
+}
+#qr-canvas {
+  border-radius: 12px;
+  border: 6px solid white;
+  display: block; margin: 0 auto;
+}
+.qr-url {
+  margin-top: 12px;
+  font-size: 11px; color: #A0722A;
+  font-family: monospace;
+  background: white;
+  border: 1px solid #D4B896;
+  border-radius: 6px;
+  padding: 5px 12px;
+  word-break: break-all;
+}
+.qr-instruction {
+  margin-top: 10px;
+  font-size: 11px; color: #888;
+  line-height: 1.5;
+}
+.dl-btn {
+  margin-top: 16px;
+  background: #5C3317; color: #F5EFE4;
+  border: none; border-radius: 8px;
+  padding: 11px 24px;
+  font-family: 'Lato', sans-serif;
+  font-size: 13px; font-weight: 700;
+  letter-spacing: 0.5px; text-transform: uppercase;
+  cursor: pointer; width: 100%;
+  transition: background .2s;
+}
+.dl-btn:hover { background: #3A1F0D; }
+.dl-btn-outline {
+  margin-top: 8px;
+  background: transparent; color: #5C3317;
+  border: 1.5px solid #5C3317; border-radius: 8px;
+  padding: 10px 24px;
+  font-family: 'Lato', sans-serif;
+  font-size: 12px; font-weight: 700;
+  letter-spacing: 0.5px; text-transform: uppercase;
+  cursor: pointer; width: 100%;
+}
+</style>
+
+<div class="qr-wrap">
+  <div class="qr-card">
+    <div class="qr-rooster">🐓</div>
+    <div class="qr-brand">Rooster Booster</div>
+    <div class="qr-tagline">jel netko za doručak?</div>
+    <canvas id="qr-canvas" width="220" height="220"></canvas>
+    <div class="qr-url">schipps-cro.github.io/roosterbooster</div>
+    <div class="qr-instruction">Skeniraj kamerom mobitela<br>i naruči doručak direktno u apartman</div>
+    <button class="dl-btn" onclick="dlQR()">Preuzmi QR kod (PNG)</button>
+    <button class="dl-btn-outline" onclick="dlPrint()">Ispiši karticu za apartman</button>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+const URL_TARGET = 'https://schipps-cro.github.io/roosterbooster/';
+
+window.addEventListener('load', function() {
+  const cv = document.getElementById('qr-canvas');
+  const size = 220;
+
+  new QRCode(cv, {
+    text: URL_TARGET,
+    width: size,
+    height: size,
+    colorDark: '#5C3317',
+    colorLight: '#F5EFE4',
+    correctLevel: QRCode.CorrectLevel.H
+  });
+
+  // QRCode.js creates an img inside the canvas div — move to canvas
+  setTimeout(() => {
+    const img = cv.parentElement.querySelector('img');
+    if (img) {
+      const ctx = cv.getContext('2d');
+      const tmp = new Image();
+      tmp.onload = function() {
+        ctx.clearRect(0,0,size,size);
+        ctx.drawImage(tmp, 0, 0, size, size);
+      };
+      tmp.src = img.src;
+      img.style.display = 'none';
+    }
+  }, 300);
+});
+
+function getCanvas() {
+  const cv = document.getElementById('qr-canvas');
+  const img = document.querySelector('#qr-canvas ~ img, .qr-card img');
+  return img || cv;
+}
+
+function dlQR() {
+  setTimeout(() => {
+    const img = document.querySelector('.qr-card img');
+    if (img && img.src) {
+      const a = document.createElement('a');
+      a.download = 'rooster-booster-qr.png';
+      a.href = img.src;
+      a.click();
+    } else {
+      const cv = document.getElementById('qr-canvas');
+      const a = document.createElement('a');
+      a.download = 'rooster-booster-qr.png';
+      a.href = cv.toDataURL('image/png');
+      a.click();
+    }
+  }, 100);
+}
+
+function dlPrint() {
+  const img = document.querySelector('.qr-card img');
+  const src = img ? img.src : document.getElementById('qr-canvas').toDataURL();
+
+  const w = window.open('', '_blank');
+  w.document.write(`<!DOCTYPE html><html><head>
+  <meta charset="UTF-8">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&display=swap" rel="stylesheet">
+  <style>
+    body { margin:0; background:#FAF6F0; display:flex; align-items:center; justify-content:center; min-height:100vh; }
+    .card { background:#F5EFE4; border:3px solid #A0722A; border-radius:20px; padding:2rem; text-align:center; max-width:300px; }
+    .rooster { font-size:48px; margin-bottom:8px; }
+    h1 { font-family:'Playfair Display',serif; font-size:28px; font-weight:900; color:#5C3317; margin:0 0 4px; }
+    .tagline { font-family:'Playfair Display',serif; font-style:italic; font-size:15px; color:#A0722A; margin-bottom:20px; }
+    img { width:200px; height:200px; border-radius:10px; border:6px solid white; }
+    .url { margin-top:12px; font-size:11px; color:#A0722A; font-family:monospace; background:white; border:1px solid #D4B896; border-radius:6px; padding:5px 12px; }
+    .instr { margin-top:10px; font-size:12px; color:#888; line-height:1.6; font-family:sans-serif; }
+    @media print { @page { margin: 1cm; } }
+  </style></head><body>
+  <div class="card">
+    <div class="rooster">🐓</div>
+    <h1>Rooster Booster</h1>
+    <div class="tagline">jel netko za doručak?</div>
+    <img src="${src}" />
+    <div class="url">schipps-cro.github.io/roosterbooster</div>
+    <div class="instr">Skenirajte kamerom mobitela<br>i naručite doručak u apartman</div>
+  </div>
+  <script>window.onload=()=>window.print();<\/script>
+  </body></html>`);
+  w.document.close();
+}
+</script>
