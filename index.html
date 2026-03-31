@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rooster Booster – Jel netko za doručak?</title>
+  <meta name="description" content="Dostava svježeg doručka u vaš apartman. Naručite online, primite na vrata." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Lato:wght@400;700&display=swap" rel="stylesheet" />
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --brown:    #5C3317;
+      --brown-dk: #3A1F0D;
+      --gold:     #A0722A;
+      --gold-lt:  #D4B896;
+      --cream:    #F5EFE4;
+      --cream-lt: #FAF6F0;
+      --white:    #FFFFFF;
+      --gray:     #888888;
+      --gray-lt:  #F2EDE6;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Lato', sans-serif;
+      background: var(--cream-lt);
+      color: var(--brown-dk);
+      min-height: 100vh;
+    }
+
+    /* ─── NAV ─────────────────────────────────────── */
+    nav {
+      background: var(--brown);
+      position: sticky; top: 0; z-index: 100;
+      box-shadow: 0 2px 12px rgba(58,31,13,.25);
+    }
+    .nav-inner {
+      max-width: 480px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 1rem;
+    }
+    .nav-logo {
+      display: flex; align-items: center; gap: 10px;
+      padding: 12px 0; text-decoration: none;
+    }
+    .nav-logo .rooster-icon {
+      width: 36px; height: 36px; border-radius: 50%;
+      background: var(--gold); display: flex; align-items: center;
+      justify-content: center; font-size: 20px; flex-shrink: 0;
+    }
+    .nav-logo .brand {
+      font-family: 'Playfair Display', serif;
+      color: var(--cream); line-height: 1.1;
+    }
+    .nav-logo .brand span { display: block; font-size: 14px; font-weight: 900; }
+    .nav-links { display: flex; gap: 4px; }
+    .nav-link {
+      color: rgba(245,239,228,.6);
+      font-size: 11px; font-weight: 700; letter-spacing: .5px;
+      text-transform: uppercase; text-decoration: none;
+      padding: 8px 10px; border-radius: 6px;
+      transition: color .2s, background .2s;
+    }
+    .nav-link:hover, .nav-link.active { color: var(--cream); background: rgba(255,255,255,.08); }
+
+    /* ─── HERO ────────────────────────────────────── */
+    .hero {
+      background: var(--cream);
+      border-bottom: 2px solid var(--gold-lt);
+      text-align: center;
+      padding: 3rem 1.5rem 2.5rem;
+    }
+    .hero-rooster { font-size: 64px; margin-bottom: 1rem; display: block; }
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 8vw, 3rem);
+      font-weight: 900; color: var(--brown);
+      line-height: 1.05; margin-bottom: .5rem;
+    }
+    .hero h1 em { font-style: italic; color: var(--gold); }
+    .hero-tagline {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem; font-style: italic;
+      color: var(--gold); margin-bottom: 1.75rem;
+    }
+    .hero-cta-row { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+    .btn-primary {
+      background: var(--brown); color: var(--cream);
+      font-family: 'Lato', sans-serif;
+      font-size: 13px; font-weight: 700; letter-spacing: .6px;
+      text-transform: uppercase; text-decoration: none;
+      padding: 13px 26px; border-radius: 8px; border: none;
+      cursor: pointer; transition: background .2s;
+      display: inline-block;
+    }
+    .btn-primary:hover { background: var(--brown-dk); }
+    .btn-outline {
+      background: transparent; color: var(--brown);
+      font-family: 'Lato', sans-serif;
+      font-size: 13px; font-weight: 700; letter-spacing: .6px;
+      text-transform: uppercase; text-decoration: none;
+      padding: 12px 26px; border-radius: 8px;
+      border: 1.5px solid var(--brown);
+      cursor: pointer; transition: background .2s, color .2s;
+      display: inline-block;
+    }
+    .btn-outline:hover { background: var(--brown); color: var(--cream); }
+
+    /* ─── SECTIONS ────────────────────────────────── */
+    .page-section { display: none; max-width: 480px; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
+    .page-section.active { display: block; }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem; font-weight: 700; color: var(--brown);
+      margin-bottom: 1.25rem; padding-bottom: .75rem;
+      border-bottom: 2px solid var(--gold-lt);
+    }
+
+    /* ─── MEALS ───────────────────────────────────── */
+    .meal-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+    .meal-card {
+      background: var(--white);
+      border: 1.5px solid #E8D9C4;
+      border-radius: 14px; overflow: hidden;
+      cursor: pointer;
+      transition: border-color .2s, transform .1s, box-shadow .2s;
+      position: relative;
+    }
+    .meal-card:hover { box-shadow: 0 4px 16px rgba(92,51,23,.12); }
+    .meal-card:active { transform: scale(.98); }
+    .meal-card.selected {
+      border-color: var(--brown);
+      border-width: 2px;
+      box-shadow: 0 4px 20px rgba(92,51,23,.18);
+    }
+
+    .meal-thumb {
+      height: 80px; display: flex;
+      align-items: center; justify-content: center; font-size: 36px;
+      position: relative;
+    }
+    .meal-thumb.slav { background: #FFF0DC; }
+    .meal-thumb.istr { background: #EAF5E4; }
+    .meal-thumb.dalm { background: #DCF0F5; }
+    .meal-thumb.vege { background: #F0EAF5; }
+
+    .meal-check {
+      position: absolute; top: 7px; right: 7px;
+      width: 22px; height: 22px; border-radius: 50%;
+      background: var(--brown); color: var(--cream);
+      font-size: 12px; font-weight: 700;
+      display: none; align-items: center; justify-content: center;
+    }
+    .meal-card.selected .meal-check { display: flex; }
+
+    .meal-body { padding: 10px 12px 12px; }
+    .meal-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 13px; font-weight: 700; color: var(--brown-dk);
+    }
+    .meal-desc { font-size: 11px; color: var(--gray); margin-top: 3px; line-height: 1.45; }
+    .meal-price { font-size: 13px; font-weight: 700; color: var(--gold); margin-top: 6px; }
+
+    .qty-row {
+      display: none; align-items: center; gap: 8px; margin-top: 8px;
+    }
+    .meal-card.selected .qty-row { display: flex; }
+    .qty-btn {
+      width: 26px; height: 26px; border-radius: 50%;
+      border: 1.5px solid var(--gold-lt);
+      background: var(--cream); color: var(--brown);
+      font-size: 16px; font-weight: 700; line-height: 1;
+      cursor: pointer; display: flex; align-items: center; justify-content: center;
+      transition: background .15s;
+    }
+    .qty-btn:hover { background: var(--cream-lt); }
+    .qty-num { font-size: 14px; font-weight: 700; color: var(--brown); min-width: 18px; text-align: center; }
+
+    .continue-btn { margin-top: 1.25rem; width: 100%; }
+
+    /* ─── ORDER SUMMARY ───────────────────────────── */
+    .order-summary {
+      background: var(--cream);
+      border: 1px solid var(--gold-lt);
+      border-radius: 12px; padding: 1rem 1.1rem; margin-bottom: 1.25rem;
+    }
+    .summary-head {
+      font-family: 'Playfair Display', serif;
+      font-size: 14px; font-weight: 700; color: var(--brown);
+      margin-bottom: 10px;
+    }
+    .sum-row {
+      display: flex; justify-content: space-between;
+      font-size: 13px; color: #666; padding: 4px 0;
+      border-bottom: 1px dashed #E8D9C4;
+    }
+    .sum-row:last-child { border-bottom: none; }
+    .sum-total {
+      display: flex; justify-content: space-between;
+      font-size: 15px; font-weight: 700; color: var(--brown-dk);
+      margin-top: 8px; padding-top: 8px;
+      border-top: 1.5px solid var(--gold-lt);
+    }
+
+    /* ─── FORM INPUTS ─────────────────────────────── */
+    .field { margin-bottom: 14px; }
+    .field label {
+      display: block; font-size: 11px; font-weight: 700; letter-spacing: .6px;
+      text-transform: uppercase; color: var(--brown); margin-bottom: 5px;
+    }
+    .field input, .field select, .field textarea {
+      width: 100%; padding: 10px 13px;
+      font-size: 14px; font-family: 'Lato', sans-serif;
+      border: 1.5px solid var(--gold-lt); border-radius: 9px;
+      background: var(--white); color: var(--brown-dk);
+      transition: border-color .2s;
+      appearance: none;
+    }
+    .field input:focus, .field select:focus, .field textarea:focus {
+      outline: none; border-color: var(--brown);
+    }
+    .field textarea { height: 75px; resize: none; }
+
+    .full-btn { width: 100%; margin-top: 6px; }
+
+    /* ─── SUCCESS BOX ─────────────────────────────── */
+    .success-box {
+      text-align: center; padding: 2.5rem 1rem;
+      display: none;
+    }
+    .success-icon { font-size: 52px; margin-bottom: 1rem; }
+    .success-box h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem; color: var(--brown); margin-bottom: .5rem;
+    }
+    .success-box p { font-size: 14px; color: var(--gray); line-height: 1.6; }
+
+    /* ─── REGISTRATION ────────────────────────────── */
+    .phase-badge {
+      display: inline-block;
+      background: var(--cream); border: 1px solid var(--gold);
+      color: var(--gold); font-size: 10px; font-weight: 700;
+      letter-spacing: .5px; text-transform: uppercase;
+      padding: 4px 12px; border-radius: 20px; margin-bottom: 12px;
+    }
+    .reg-card {
+      background: var(--white); border: 1px solid #E8D9C4;
+      border-radius: 14px; padding: 1.4rem;
+    }
+    .reg-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem; font-weight: 700; color: var(--brown); margin-bottom: 6px;
+    }
+    .reg-card > p {
+      font-size: 13px; color: var(--gray);
+      line-height: 1.6; margin-bottom: 1.25rem;
+    }
+    .reg-note {
+      font-size: 11px; color: #bbb;
+      text-align: center; margin-top: 10px;
+    }
+
+    /* ─── QR SECTION ──────────────────────────────── */
+    .qr-card {
+      background: var(--white); border: 1px solid #E8D9C4;
+      border-radius: 14px; padding: 1.4rem;
+      text-align: center; margin-bottom: 14px;
+    }
+    .qr-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem; font-weight: 700; color: var(--brown); margin-bottom: 6px;
+    }
+    .qr-card p { font-size: 12px; color: var(--gray); margin-bottom: 1rem; line-height: 1.5; }
+    #qr-canvas { border-radius: 10px; border: 6px solid var(--cream); }
+    .url-chip {
+      display: inline-block; margin-top: 12px;
+      background: var(--cream); border: 1px solid var(--gold-lt);
+      border-radius: 7px; padding: 6px 16px;
+      font-family: monospace; font-size: 12px; color: var(--gold);
+      word-break: break-all;
+    }
+
+    .steps-card {
+      background: var(--cream); border: 1px solid var(--gold-lt);
+      border-radius: 12px; padding: 1.1rem 1.25rem;
+      margin-bottom: 14px;
+    }
+    .steps-card h4 {
+      font-family: 'Playfair Display', serif;
+      font-size: 14px; font-weight: 700; color: var(--brown); margin-bottom: 12px;
+    }
+    .step-item { display: flex; gap: 10px; margin-bottom: 10px; font-size: 13px; line-height: 1.5; }
+    .step-num {
+      width: 22px; height: 22px; border-radius: 50%; flex-shrink: 0; margin-top: 1px;
+      background: var(--brown); color: var(--cream);
+      font-size: 11px; font-weight: 700;
+      display: flex; align-items: center; justify-content: center;
+    }
+    code {
+      background: var(--white); border: 1px solid var(--gold-lt);
+      border-radius: 4px; padding: 1px 6px; font-size: 12px;
+    }
+
+    /* ─── FOOTER ──────────────────────────────────── */
+    footer {
+      background: var(--brown); color: var(--cream);
+      text-align: center; padding: 1.5rem 1rem;
+      font-size: 12px; line-height: 1.7;
+    }
+    footer .footer-brand {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem; font-weight: 700; margin-bottom: 4px;
+    }
+    footer a { color: var(--gold-lt); text-decoration: none; }
+
+    /* ─── RESPONSIVE ──────────────────────────────── */
+    @media (max-width: 400px) {
+      .meal-grid { grid-template-columns: 1fr 1fr; gap: 8px; }
+      .meal-thumb { height: 68px; font-size: 28px; }
+      .hero h1 { font-size: 1.8rem; }
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a href="#" class="nav-logo" onclick="showSection('home'); return false;">
+      <div class="rooster-icon">🐓</div>
+      <div class="brand">
+        <span>Rooster</span>
+        <span>Booster</span>
+      </div>
+    </a>
+    <div class="nav-links">
+      <a href="#" class="nav-link" onclick="showSection('menu'); return false;">Jelovnik</a>
+      <a href="#" class="nav-link" onclick="showSection('order'); return false;">Naruči</a>
+      <a href="#" class="nav-link" onclick="showSection('register'); return false;">Prijava</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div id="sec-home" class="page-section active" style="max-width:100%;padding:0;">
+  <div class="hero">
+    <span class="hero-rooster">🐓</span>
+    <h1>Rooster<br /><em>Booster</em></h1>
+    <p class="hero-tagline">jel netko za doručak?</p>
+    <div class="hero-cta-row">
+      <a href="#" class="btn-primary" onclick="showSection('menu'); return false;">Pogledaj jelovnik</a>
+      <a href="#" class="btn-outline" onclick="showSection('register'); return false;">Registracija</a>
+    </div>
+  </div>
+
+  <!-- KAKO RADI -->
+  <div style="max-width:480px;margin:0 auto;padding:2rem 1rem;">
+    <h2 style="font-family:'Playfair Display',serif;font-size:1.3rem;color:var(--brown);margin-bottom:1.25rem;padding-bottom:.6rem;border-bottom:2px solid var(--gold-lt);">Kako funkcionira?</h2>
+    <div style="display:grid;gap:12px;">
+      <div style="background:var(--white);border:1px solid #E8D9C4;border-radius:14px;padding:1rem 1.2rem;display:flex;gap:14px;align-items:flex-start;">
+        <div style="font-size:28px;flex-shrink:0;">📱</div>
+        <div>
+          <div style="font-family:'Playfair Display',serif;font-size:14px;font-weight:700;color:var(--brown);margin-bottom:4px;">Skeniraj QR kod</div>
+          <div style="font-size:13px;color:var(--gray);line-height:1.5;">U apartmanu pronađi Rooster Booster karticu i skeniraj QR kod kamerom mobitela.</div>
+        </div>
+      </div>
+      <div style="background:var(--white);border:1px solid #E8D9C4;border-radius:14px;padding:1rem 1.2rem;display:flex;gap:14px;align-items:flex-start;">
+        <div style="font-size:28px;flex-shrink:0;">🧺</div>
+        <div>
+          <div style="font-family:'Playfair Display',serif;font-size:14px;font-weight:700;color:var(--brown);margin-bottom:4px;">Odaberi doručak</div>
+          <div style="font-size:13px;color:var(--gray);line-height:1.5;">Izaberi između 4 regionalne kutije — Slavonija, Istra, Dalmacija ili Veganska opcija.</div>
+        </div>
+      </div>
+      <div style="background:var(--white);border:1px solid #E8D9C4;border-radius:14px;padding:1rem 1.2rem;display:flex;gap:14px;align-items:flex-start;">
+        <div style="font-size:28px;flex-shrink:0;">🚪</div>
+        <div>
+          <div style="font-family:'Playfair Display',serif;font-size:14px;font-weight:700;color:var(--brown);margin-bottom:4px;">Doručak na vrata</div>
+          <div style="font-size:13px;color:var(--gray);line-height:1.5;">Svježi doručak stiže točno u odabrano vrijeme — hotel iskustvo u pidžami.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- JELOVNIK -->
+<div id="sec-menu" class="page-section">
+  <h2 class="section-title">Odaberi svoju kutiju 📦</h2>
+  <div class="meal-grid">
+
+    <div class="meal-card" id="card-slav" onclick="toggleMeal('slav')">
+      <div class="meal-thumb slav">🥩<div class="meal-check">✓</div></div>
+      <div class="meal-body">
+        <div class="meal-name">Slavonski</div>
+        <div class="meal-desc">Kulen, šunka, sir, domaći kruh, ajvar</div>
+        <div class="meal-price">12 €</div>
+        <div class="qty-row" id="qr-slav">
+          <button class="qty-btn" onclick="event.stopPropagation();chQty('slav',-1)">−</button>
+          <span class="qty-num" id="qn-slav">1</span>
+          <button class="qty-btn" onclick="event.stopPropagation();chQty('slav',1)">+</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="meal-card" id="card-istr" onclick="toggleMeal('istr')">
+      <div class="meal-thumb istr">🧀<div class="meal-check">✓</div></div>
+      <div class="meal-body">
+        <div class="meal-name">Istarski</div>
+        <div class="meal-desc">Pršut, sir, masline, tartufi, kruh</div>
+        <div class="meal-price">15 €</div>
+        <div class="qty-row" id="qr-istr">
+          <button class="qty-btn" onclick="event.stopPropagation();chQty('istr',-1)">−</button>
+          <span class="qty-num" id="qn-istr">1</span>
+          <button class="qty-btn" onclick="event.stopPropagation();chQty('istr',1)">+</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="meal-card" id="card-dalm" onclick="toggleMeal('dalm')">
+      <div class="meal-thumb dalm">🐟<div class="meal-check">✓</div></div>
+      <div class="meal-body">
+        <div class="meal-name">Dalmatinski</div>
+        <div class="meal-desc">Slani inćuni, masline, komiški kruh</div>
+        <div class="meal-price">13 €</div>
+        <div class="qty-row" id="qr-dalm">
+          <button class="qty-btn" onclick="event.stopPropagation();chQty('dalm',-1)">−</button>
+          <span class="qty-num" id="qn-dalm">1</span>
+          <button class="qty-btn" onclick="event.stopPropagation();chQty('dalm',1)">+</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="meal-card" id="card-vege" onclick="toggleMeal('vege')">
+      <div class="meal-thumb vege">🥗<div class="meal-check">✓</div></div>
+      <div class="meal-body">
+        <div class="meal-name">Veganski</div>
+        <div class="meal-desc">Hummus, avokado, voće, sjemenke</div>
+        <div class="meal-price">11 €</div>
+        <div class="qty-row" id="qr-vege">
+          <button class="qty-btn" onclick="event.stopPropagation();chQty('vege',-1)">−</button>
+          <span class="qty-num" id="qn-vege">1</span>
+          <button class="qty-btn" onclick="event.stopPropagation();chQty('vege',1)">+</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+  <button class="btn-primary continue-btn" onclick="showSection('order')">Nastavi na narudžbu →</button>
+</div>
+
+<!-- NARUČI -->
+<div id="sec-order" class="page-section">
+  <h2 class="section-title">Tvoja narudžba</h2>
+
+  <div class="order-summary">
+    <div class="summary-head">🐓 Rooster Booster kutija</div>
+    <div id="sum-lines">
+      <p style="font-size:13px;color:#aaa;">Nisi odabrao nijedno jelo — vrati se na jelovnik.</p>
+    </div>
+  </div>
+
+  <div id="order-form">
+    <div class="field">
+      <label>Broj apartmana</label>
+      <input type="text" id="apt-input" placeholder="npr. A-12 ili Villa Jadranka" />
+    </div>
+    <div class="field">
+      <label>Vrijeme dostave</label>
+      <select id="time-select">
+        <option>07:00</option>
+        <option>07:30</option>
+        <option>08:00</option>
+        <option selected>08:30</option>
+        <option>09:00</option>
+        <option>09:30</option>
+        <option>10:00</option>
+        <option>10:30</option>
+      </select>
+    </div>
+    <div class="field">
+      <label>Napomena (alergije, posebni zahtjevi)</label>
+      <textarea id="note-input" placeholder="npr. bez glutena, veganska prehrana, bez orašastih plodova..."></textarea>
+    </div>
+    <button class="btn-primary full-btn" onclick="placeOrder()">Naruči doručak 🐓</button>
+  </div>
+
+  <div class="success-box" id="order-success">
+    <div class="success-icon">✅</div>
+    <h3>Narudžba primljena!</h3>
+    <p>Vaš Rooster Booster doručak stiže<br>u odabrano vrijeme.<br><br>Uživajte u doručku u pidžami! 🥐</p>
+    <button class="btn-outline" style="margin-top:1.5rem;" onclick="resetOrder()">Nova narudžba</button>
+  </div>
+</div>
+
+<!-- REGISTRACIJA -->
+<div id="sec-register" class="page-section">
+  <h2 class="section-title">Poslovna registracija</h2>
+
+  <div id="reg-form">
+    <div class="reg-card">
+      <div class="phase-badge">Faza 1 — Vlasnici objekata</div>
+      <h3>Registracija iznajmljivača</h3>
+      <p>Postanite Rooster Booster partner i nudite hotel experience gostima direktno u apartmanu. Upravljajte svim narudžbama s jednog mjesta.</p>
+
+      <div class="field">
+        <label>Ime i prezime</label>
+        <input type="text" placeholder="Marko Horvat" />
+      </div>
+      <div class="field">
+        <label>E-mail adresa</label>
+        <input type="email" placeholder="marko@gmail.com" />
+      </div>
+      <div class="field">
+        <label>Naziv objekta</label>
+        <input type="text" placeholder="Apartmani Horvat, Rovinj" />
+      </div>
+      <div class="field">
+        <label>Broj apartmanskih jedinica</label>
+        <select>
+          <option>1–3 jedinice</option>
+          <option>4–10 jedinica</option>
+          <option>11–20 jedinica</option>
+          <option>Više od 20</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Lozinka</label>
+        <input type="password" placeholder="••••••••" />
+      </div>
+      <button class="btn-primary full-btn" onclick="doRegister()">Registriraj se besplatno</button>
+      <p class="reg-note">Registracija gostiju dostupna uskoro ✦</p>
+    </div>
+  </div>
+
+  <div class="success-box" id="reg-success">
+    <div class="success-icon">🎉</div>
+    <h3>Dobrodošli u Rooster Booster!</h3>
+    <p>Vaš račun je kreiran.<br>Uskoro stižu upute za postavljanje<br>QR koda u vaše apartmane.</p>
+    <button class="btn-outline" style="margin-top:1.5rem;" onclick="showSection('home')">Na naslovnicu</button>
+  </div>
+</div>
+
+<!-- QR KOD (hidden section, accessible via JS) -->
+<div id="sec-qr" class="page-section">
+  <h2 class="section-title">QR kod za vaše goste</h2>
+  <div class="qr-card">
+    <h3>Skeniraj i naruči doručak</h3>
+    <p>Isprintajte i postavite u svaki apartman —<br>gosti skeniraju i naručuju direktno.</p>
+    <canvas id="qr-canvas" width="200" height="200"></canvas>
+    <br>
+    <span class="url-chip" id="qr-url-label">roosterbooster.github.io</span>
+    <br>
+    <button class="btn-outline" style="margin-top:14px;" onclick="downloadQR()">Preuzmi QR kod (PNG)</button>
+  </div>
+
+  <div class="steps-card">
+    <h4>Kako objaviti na GitHub Pages (besplatno)</h4>
+    <div class="step-item">
+      <div class="step-num">1</div>
+      <div>Kreirajte račun na <strong>github.com</strong> (besplatno)</div>
+    </div>
+    <div class="step-item">
+      <div class="step-num">2</div>
+      <div>Novi repozitorij nazovite <code>roosterbooster</code></div>
+    </div>
+    <div class="step-item">
+      <div class="step-num">3</div>
+      <div>Uploadajte ovu datoteku kao <code>index.html</code></div>
+    </div>
+    <div class="step-item">
+      <div class="step-num">4</div>
+      <div>Idite na <strong>Settings → Pages → Deploy from main branch</strong></div>
+    </div>
+    <div class="step-item">
+      <div class="step-num">5</div>
+      <div>Vaša URL: <code>vaše-ime.github.io/roosterbooster</code></div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">🐓 Rooster Booster</div>
+  <div>jel netko za doručak?</div>
+  <div style="margin-top:8px;opacity:.6;">© 2025 Rooster Booster. Sva prava pridržana.</div>
+</footer>
+
+<script>
+  // ── State ──────────────────────────────────────────
+  const PRICES = { slav: 12, istr: 15, dalm: 13, vege: 11 };
+  const NAMES  = { slav: 'Slavonski', istr: 'Istarski', dalm: 'Dalmatinski', vege: 'Veganski' };
+  const qty    = { slav: 0, istr: 0, dalm: 0, vege: 0 };
+
+  // ── Navigation ─────────────────────────────────────
+  const SECTIONS = ['home','menu','order','register','qr'];
+
+  function showSection(id) {
+    SECTIONS.forEach(s => {
+      const el = document.getElementById('sec-' + s);
+      if (el) el.classList.toggle('active', s === id);
+    });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (id === 'order') updateSummary();
+    if (id === 'qr') drawQR();
+  }
+
+  // ── Meal selection ─────────────────────────────────
+  function toggleMeal(id) {
+    if (qty[id] === 0) {
+      qty[id] = 1;
+      document.getElementById('card-' + id).classList.add('selected');
+    } else {
+      qty[id] = 0;
+      document.getElementById('card-' + id).classList.remove('selected');
+      document.getElementById('qn-' + id).textContent = '1';
+    }
+  }
+
+  function chQty(id, delta) {
+    qty[id] = Math.max(1, qty[id] + delta);
+    document.getElementById('qn-' + id).textContent = qty[id];
+  }
+
+  // ── Order summary ──────────────────────────────────
+  function updateSummary() {
+    let html = '', total = 0, hasItems = false;
+    for (const k in qty) {
+      if (qty[k] > 0) {
+        hasItems = true;
+        const sub = qty[k] * PRICES[k];
+        total += sub;
+        html += `<div class="sum-row"><span>${NAMES[k]} × ${qty[k]}</span><span>${sub} €</span></div>`;
+      }
+    }
+    const el = document.getElementById('sum-lines');
+    if (hasItems) {
+      el.innerHTML = html + `<div class="sum-total"><span>Ukupno</span><span>${total} €</span></div>`;
+    } else {
+      el.innerHTML = '<p style="font-size:13px;color:#aaa;">Nisi odabrao nijedno jelo — vrati se na jelovnik.</p>';
+    }
+  }
+
+  // ── Place order ────────────────────────────────────
+  function placeOrder() {
+    const apt = document.getElementById('apt-input').value.trim();
+    if (!apt) { alert('Molimo unesite broj apartmana.'); return; }
+    document.getElementById('order-form').style.display = 'none';
+    const s = document.getElementById('order-success');
+    s.style.display = 'block';
+  }
+
+  function resetOrder() {
+    document.getElementById('order-form').style.display = 'block';
+    document.getElementById('order-success').style.display = 'none';
+    document.getElementById('apt-input').value = '';
+    document.getElementById('note-input').value = '';
+  }
+
+  // ── Registration ───────────────────────────────────
+  function doRegister() {
+    document.getElementById('reg-form').style.display = 'none';
+    const s = document.getElementById('reg-success');
+    s.style.display = 'block';
+  }
+
+  // ── QR Code ────────────────────────────────────────
+  let qrDrawn = false;
+  function drawQR() {
+    if (qrDrawn) return;
+    qrDrawn = true;
+
+    const cv  = document.getElementById('qr-canvas');
+    const ctx = cv.getContext('2d');
+    const W   = 200, cells = 25, cell = Math.floor(W / cells);
+
+    ctx.fillStyle = '#FAF6F0';
+    ctx.fillRect(0, 0, W, W);
+    ctx.fillStyle = '#5C3317';
+
+    // Finder patterns + data modules (decorative QR-like pattern)
+    const P = [
+      [1,1,1,1,1,1,1,0,0,0,1,0,0,0,1,1,1,1,1,1,1,0,0,0,0],
+      [1,0,0,0,0,0,1,0,1,0,0,1,1,0,1,0,0,0,0,0,1,0,1,1,0],
+      [1,0,1,1,1,0,1,0,0,1,0,1,0,0,1,0,1,1,1,0,1,0,0,1,0],
+      [1,0,1,1,1,0,1,0,1,0,1,0,1,1,1,0,1,1,1,0,1,0,1,0,1],
+      [1,0,1,1,1,0,1,0,0,0,0,1,0,0,1,0,1,1,1,0,1,0,0,1,0],
+      [1,0,0,0,0,0,1,0,1,1,1,0,0,1,1,0,0,0,0,0,1,0,1,0,1],
+      [1,1,1,1,1,1,1,0,1,0,1,0,1,0,1,1,1,1,1,1,1,0,0,1,0],
+      [0,0,0,0,0,0,0,0,0,1,0,1,1,0,0,0,0,0,0,0,0,0,1,0,1],
+      [1,0,1,1,0,0,1,1,1,0,1,1,0,1,0,0,1,1,0,0,1,1,0,1,0],
+      [0,1,0,0,1,1,0,1,0,1,0,0,1,0,1,1,0,1,1,0,0,1,1,0,1],
+      [1,0,1,0,0,1,1,0,0,0,1,1,0,1,0,1,1,0,0,1,1,0,0,1,0],
+      [0,1,1,0,1,0,0,1,1,0,0,1,1,0,1,0,0,1,1,0,1,0,1,0,1],
+      [1,0,0,1,0,1,1,0,1,1,1,0,1,1,0,1,0,0,1,1,0,1,0,1,0],
+      [0,1,0,0,1,0,1,0,0,0,1,0,0,1,1,0,1,1,0,0,1,0,1,0,1],
+      [1,0,1,1,0,0,1,0,1,1,0,1,0,0,1,1,0,1,0,1,0,1,0,1,0],
+      [0,1,0,0,1,1,0,1,0,0,1,0,1,0,0,1,1,0,1,0,1,0,1,0,1],
+      [1,0,0,1,1,0,1,0,0,1,0,1,0,1,1,0,0,1,0,1,0,0,1,1,0],
+      [0,0,0,0,0,0,0,0,1,0,1,0,1,0,1,0,1,0,0,1,1,0,0,1,0],
+      [1,1,1,1,1,1,1,0,0,1,0,1,0,1,0,1,0,0,1,0,1,0,1,0,1],
+      [1,0,0,0,0,0,1,0,1,0,1,0,1,0,1,0,0,1,0,1,0,1,0,1,0],
+      [1,0,1,1,1,0,1,0,0,1,0,1,0,1,0,1,1,0,1,0,1,0,1,0,1],
+      [1,0,1,1,1,0,1,1,1,0,1,0,1,0,1,0,0,1,0,1,0,1,0,1,0],
+      [1,0,1,1,1,0,1,0,0,1,0,1,0,1,0,1,1,0,1,0,1,0,1,0,1],
+      [1,0,0,0,0,0,1,0,1,0,1,0,1,0,0,1,0,1,0,1,0,1,0,1,0],
+      [1,1,1,1,1,1,1,0,0,1,0,1,0,1,1,0,1,0,1,0,1,0,0,1,0],
+    ];
+
+    for (let r = 0; r < cells; r++) {
+      for (let c = 0; c < cells; c++) {
+        if (P[r] && P[r][c]) {
+          ctx.beginPath();
+          ctx.roundRect(c*cell+1, r*cell+1, cell-2, cell-2, 2);
+          ctx.fill();
+        }
+      }
+    }
+
+    // Centre logo badge
+    const cx = Math.floor(cells/2) * cell;
+    const cy = Math.floor(cells/2) * cell;
+    ctx.fillStyle = '#FAF6F0';
+    ctx.beginPath();
+    ctx.roundRect(cx - cell, cy - cell, cell*3, cell*3, 6);
+    ctx.fill();
+    ctx.font = '22px serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('🐓', cx + cell/2 + 1, cy + cell*2 - 5);
+  }
+
+  function downloadQR() {
+    const cv = document.getElementById('qr-canvas');
+    const a  = document.createElement('a');
+    a.download = 'rooster-booster-qr.png';
+    a.href = cv.toDataURL('image/png');
+    a.click();
+  }
+
+  // ── Init ───────────────────────────────────────────
+  // Update QR URL label with current page URL
+  window.addEventListener('load', function () {
+    const lbl = document.getElementById('qr-url-label');
+    if (lbl) lbl.textContent = window.location.hostname || 'roosterbooster.github.io';
+  });
+</script>
+
+</body>
+</html>
